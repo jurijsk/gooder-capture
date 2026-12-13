@@ -407,9 +407,21 @@ interface Decoded {
 		return el.parentNode;
 	});
 	const nativeInsertAdjacentHTML = Element.prototype.insertAdjacentHTML;
+	// Only the nodes inserted are fixed, found between the neighbours they went between: fixing the whole parent each time made a page that appends rows one by one fix its
+	// growing table again for every row.
 	Element.prototype.insertAdjacentHTML = function (this: Element, position: InsertPosition, text: string) {
+		const where = String(position).toLowerCase();
+		const parent = this.parentNode;
+		const [from, to]: [Node | null, Node | null] =
+			where === 'beforeend' ? [this.lastChild, null] : where === 'afterbegin' ? [null, this.firstChild] : where === 'beforebegin' ? [this.previousSibling, this] : [this, this.nextSibling];
 		const result = nativeInsertAdjacentHTML.call(this, position, text);
-		fixTree(this.parentNode && this.parentNode.nodeType === 1 ? this.parentNode : this);
+		const box = where === 'beforeend' || where === 'afterbegin' ? this : parent;
+		if (!box) {
+			return result;
+		}
+		for (let n = from ? from.nextSibling : box.firstChild; n && n !== to; n = n.nextSibling) {
+			fixTree(n);
+		}
 		return result;
 	};
 

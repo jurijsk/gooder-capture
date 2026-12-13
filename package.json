@@ -1,6 +1,6 @@
 {
 	"name": "gooder-capture",
-	"version": "0.2.0",
+	"version": "0.2.1",
 	"description": "Capture a web page as a folder that works offline, interactions included, and pack it into one self-serving HTML file that needs no server. A CLI and a library; drives a local Chrome or Edge.",
 	"keywords": [
 		"capture",

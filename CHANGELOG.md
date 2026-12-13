@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- `insertAdjacentHTML` fixes only the nodes it inserted, found between the neighbours they went between, instead of the whole parent each time: a page appending rows one by one fixed its growing table again for every row.
+
 ## 0.2.0
 
 - **Renamed: `@jurijsk/codon-capture` is now `gooder-capture`**, public on npm and GitHub; its command is `gooder-capture`.

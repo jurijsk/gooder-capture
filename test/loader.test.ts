@@ -124,6 +124,19 @@ describe('element loads', () => {
 		host.firstElementChild!.outerHTML = '<img id="swapped" src="pic.png">';
 		expect(host.querySelector('#swapped')!.getAttribute('src')).toMatch(/^blob:/);
 	});
+	it('fixes what insertAdjacentHTML inserts at each of its four places, synchronously', () => {
+		const host = document.createElement('div');
+		host.innerHTML = '<p id="mid">m</p>';
+		document.body.appendChild(host);
+		const mid = host.querySelector('#mid')!;
+		mid.insertAdjacentHTML('beforebegin', '<img id="bb" src="pic.png">');
+		mid.insertAdjacentHTML('afterbegin', '<img id="ab" src="pic.png">');
+		mid.insertAdjacentHTML('beforeend', 'text <img id="be" src="pic.png">');
+		mid.insertAdjacentHTML('afterend', '<span><img id="ae" src="pic.png"></span>');
+		for (const id of ['bb', 'ab', 'be', 'ae']) {
+			expect(host.querySelector(`#${id}`)!.getAttribute('src'), id).toMatch(/^blob:/);
+		}
+	});
 	it('still catches a cloned tree appended as nodes, through the observer', async () => {
 		const host = document.createElement('div');
 		const img = document.createElement('img');
